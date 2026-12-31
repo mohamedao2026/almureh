@@ -1,4 +1,8 @@
+import 'package:almureh/router/rouer.dart';
 import 'package:flutter/material.dart';
+import 'package:almureh/dependencies.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get_it/get_it.dart';
 import 'appwrite/appwrite.dart';
 
 /* void main() {
@@ -7,11 +11,13 @@ import 'appwrite/appwrite.dart';
 } */
 
 void main() {
+
+  initDependencies();
+
   WidgetsFlutterBinding.ensureInitialized();
 
-  final appwrite = AppwriteService();
 
-  runApp(const MainApp());
+  runApp(ProviderScope(child:  const MainApp()));
 }
 
 class MainApp extends StatelessWidget {
@@ -19,13 +25,14 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return Consumer(
+      builder: (context, ref, child) {
+        final router = ref.watch(routerProvider);
+        return MaterialApp.router(
+          routerConfig: router,
+          
+        );
+      }
     );
   }
 }
